@@ -1,5 +1,6 @@
 plugins {
     id 'java'
+    id 'maven-publish'
     id 'org.springframework.boot' version '4.2.1'
     id 'io.spring.dependency-management' version '1.1.7'
 
@@ -14,23 +15,7 @@ java {
         languageVersion = JavaLanguageVersion.of(17)
     }
 }
-publishing {
-    publications {
-        demoss(MavenPublication) { // 기존에 작성하신 publication 이름 유지
-            from components.java
 
-            // 아래 블록을 추가하세요 (Spring Boot가 관리하는 실제 버전을 기록)
-            versionMapping {
-                usage('java-api') {
-                    fromResolutionOf('runtimeClasspath')
-                }
-                usage('java-runtime') {
-                    fromResolutionResult()
-                }
-            }
-        }
-    }
-}
 repositories {
     mavenCentral()
     maven { url = 'https://build.shibboleth.net/maven/releases' }
