@@ -1,5 +1,5 @@
 # demoss
-
+[![](https://jitpack.io/v/0200134/waf.svg)](https://jitpack.io/#0200134/waf)
 ```markdown
 # Spring Boot Deterministic WAF Starter
 
